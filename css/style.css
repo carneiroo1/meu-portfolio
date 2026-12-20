@@ -306,7 +306,7 @@ main {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    transition: transform(0.3s) ease;
+    transition: transform 0.3s ease;
 }
 
 .card-projetos:hover {
@@ -371,6 +371,18 @@ main {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+.imagem-projeto {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.card-projetos:hover .imagem-projeto {
+    transform: scale(1.03);
 }
 
 /* =============================================

@@ -55,6 +55,8 @@ const projetos = {
     frontend: [
         {
             titulo: '🔐 App de Login e Register com Session',
+            imagem: 'img/projetos/login.png',
+            altImagem: 'Tela do site de login',
             descricao: 'Interface de cadastro e login integrada a um sistema de autenticação, sessões e banco de dados.',
             tecnologias: ['HTML', 'CSS', 'JavaScript', 'Python', 'Flask', 'SQLite3'],
             links: [
@@ -64,6 +66,8 @@ const projetos = {
         },
         {
             titulo: '🗨️ Chat-App em tempo real',
+            imagem: 'img/projetos/chat.png',
+            altImagem: 'Tela do site de conversa',
             descricao: 'Interface de conversa em tempo real com nickname, foto de perfil e atualização instantânea das mensagens.',
             tecnologias: ['HTML', 'CSS', 'JavaScript', 'Python', 'Flask', 'SocketIO'],
             links: [
@@ -121,36 +125,52 @@ function criarCardProjeto(projeto) {
     titulo.textContent = projeto.titulo;
     card.appendChild(titulo);
 
-    const descricao = document.createElement('p');
-    descricao.textContent = projeto.descricao;
-    card.appendChild(descricao);
+    if (projeto.imagem) {
+        const imagem = document.createElement('img');
 
-    const listaTecnologias = document.createElement('ul');
+        imagem.className = 'imagem-projeto';
+        imagem.src = projeto.imagem;
+        imagem.alt = projeto.altImagem || `Imagem do projeto ${projeto.titulo}`;
+        imagem.loading = 'lazy';
 
-    projeto.tecnologias.forEach(tecnologia => {
-        const item = document.createElement('li');
-        const tag = document.createElement('span');
-        tag.textContent = tecnologia;
-        item.appendChild(tag);
-        listaTecnologias.appendChild(item);
-    });
+        imagem.addEventListener('error', () => imagem.remove(), {
+            once: true
+        });
 
-    card.appendChild(listaTecnologias);
+        card.appendChild(imagem);
 
-    const botoes = document.createElement('div');
-    botoes.className = 'projetos-buttons';
+        const descricao = document.createElement('p');
+        descricao.textContent = projeto.descricao;
+        card.appendChild(descricao);
 
-    projeto.links.forEach(link => {
-        const ancora = document.createElement('a');
-        ancora.href = link.url;
-        ancora.textContent = link.texto;
-        ancora.target = '_blank';
-        ancora.rel = 'noopener noreferrer';
-        botoes.appendChild(ancora);
-    });
+        const listaTecnologias = document.createElement('ul');
 
-    card.appendChild(botoes);
-    return card;
+        projeto.tecnologias.forEach(tecnologia => {
+            const item = document.createElement('li');
+            const tag = document.createElement('span');
+            tag.textContent = tecnologia;
+            item.appendChild(tag);
+            listaTecnologias.appendChild(item);
+        });
+
+        card.appendChild(listaTecnologias);
+
+        const botoes = document.createElement('div');
+        botoes.className = 'projetos-buttons';
+
+        projeto.links.forEach(link => {
+            const ancora = document.createElement('a');
+            ancora.href = link.url;
+            ancora.textContent = link.texto;
+            ancora.target = '_blank';
+            ancora.rel = 'noopener noreferrer';
+            botoes.appendChild(ancora);
+        });
+
+        card.appendChild(botoes);
+        return card;
+
+    }
 }
 
 function abrirProjetos(categoria) {
