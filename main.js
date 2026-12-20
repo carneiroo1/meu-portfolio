@@ -182,10 +182,10 @@ function criarCardProjeto(projeto) {
     return card;
 }
 
-
+let ultimoBotaoCategoria = null;
 function abrirProjetos(categoria) {
     if (!categorias || !telaProjetos || !projetos[categoria]) return;
-
+    ultimoBotaoCategoria = document.activeElement;
     const ehFrontend = categoria === 'frontend';
 
     tituloCategoria.textContent = ehFrontend
@@ -200,20 +200,20 @@ function abrirProjetos(categoria) {
     listaProjetos.replaceChildren();
 
     projetos[categoria].forEach((projeto, index) => {
-    console.log('Projeto:', projeto.titulo);
+        console.log('Projeto:', projeto.titulo);
 
-    const card = criarCardProjeto(projeto);
+        const card = criarCardProjeto(projeto);
 
-    console.log('Elemento criado:', card);
-    console.log('É um elemento HTML?', card instanceof Node);
+        console.log('Elemento criado:', card);
+        console.log('É um elemento HTML?', card instanceof Node);
 
-    if (!(card instanceof Node)) {
-        console.error('Erro ao criar o card:', projeto);
-        return;
-    }
+        if (!(card instanceof Node)) {
+            console.error('Erro ao criar o card:', projeto);
+            return;
+        }
 
-    listaProjetos.appendChild(card);
-});
+        listaProjetos.appendChild(card);
+    });
 
     // Prepara a tela de projetos antes de iniciar a transição.
     telaProjetos.style.visibility = 'visible';
@@ -233,6 +233,12 @@ function voltarCategorias() {
     telaProjetos.classList.remove('active');
     categorias.classList.remove('exit');
 
+    // Devolve o foco ao botão que abriu os projetos.
+    if (ultimoBotaoCategoria) {
+        ultimoBotaoCategoria.focus();
+    }
+
+    // Agora é seguro esconder a tela para tecnologias assistivas.
     telaProjetos.setAttribute('aria-hidden', 'true');
 
     // Espera a animação terminar antes de esconder a tela.
