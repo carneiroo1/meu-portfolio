@@ -173,70 +173,27 @@
 
         <!-- Projetos -->
         <section class="projetos" id="projetos">
-            <h1 class="mgtp15">Projetos em destaque</h1>
-            <div class="cards">
-
-                <!-- Resumidor com IA -->
-                <div class="card-projetos">
-                    <h2>🤖 Resumidor de Vídeos com IA</h2>
-                    <p>
-                        Aplicação web que resume vídeos do
-                        YouTube utilizando Inteligência Artificial.
-                    </p>
-                    <ul>
-                        <li><span>Python</span></li>
-                        <li><span>Flask</span></li>
-                        <li><span>Ollama</span></li>
-                    </ul>
-
-                    <div class="projetos-buttons">
-                        <a href="https://github.com/carneiroo1/Projetos-Python/tree/main/Resumo-de-videos"
-                            target="_blank" rel="external">Código
-                            (GitHub)</a>
-                    </div>
+            <div class="categories active" id="categories">
+                <h2>Meus Projetos</h2>
+                <div class="category-card" onclick="abrirProjetos('frontend')">
+                    <h3>Front-End</h3>
+                    <p>Interfaces e Sites</p>
                 </div>
 
-                <div class="card-projetos">
-                    <h2>🔐 App de Login e Register com Session</h2>
-                    <p>
-                        Aplicação web que junta front-end com back-end fazendo um database de usuários e usando session
-                        para se manter conectado se já estiver logado.
-                    </p>
-                    <ul>
-                        <li><span>Python</span></li>
-                        <li><span>SQLite3</span></li>
-                        <li><span>Flask</span></li>
-                        <li><span>CSS</span></li>
-                    </ul>
-
-                    <div class="projetos-buttons">
-                        <a href="https://github.com/carneiroo1/Login-App" target="_blank" rel="external">Código
-                            (GitHub)</a>
-                        <a href="https://login-app-artur.onrender.com" target="_blank" rel="external">Demo (render)</a>
-                    </div>
+                <div class="category-card" onclick="abrirProjetos('backend')">
+                    <h3>Back-End</h3>
+                    <p>Sistemas, lógicas e APIs</p>
                 </div>
 
-                <div class="card-projetos">
-                    <h2>🗨️ Chat-App em tempo real</h2>
-                    <p>
-                        Aplicativo de conversa em tempo real com SQLite3 e websocket, com direito a foto de perfil,
-                        nickname e mais. (Projeto em inglês).
-                    </p>
-                    <ul>
-                        <li><span>Python</span></li>
-                        <li><span>SocketIO</span></li>
-                        <li><span>SQLite3</span></li>
-                        <li><span>Flask</span></li>
-                        <li><span>JavaScript</span></li>
-                    </ul>
+                <div class="projects-view" id="projects">
+                    <button onclick="voltarCategorias()">
+                        ← Voltar
+                    </button>
 
-                    <div class="projetos-buttons">
-                        <a href="https://github.com/carneiroo1/Chat-app/tree/main">Código(GitHub)</a>
-                        <a href="https://chat-app-wqh2.onrender.com">Demo (Render)</a>
-                    </div>
+                    <h2 id="category-title"></h2>
+
+                    <div id="project-list"></div>
                 </div>
-            </div>
-
         </section>
     </main>
 
