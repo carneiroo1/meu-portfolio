@@ -217,6 +217,7 @@ function abrirProjetos(categoria) {
 
     // Prepara a tela de projetos antes de iniciar a transição.
     telaProjetos.style.visibility = 'visible';
+    telaProjetos.removeAttribute('inert');
     telaProjetos.setAttribute('aria-hidden', 'false');
 
     requestAnimationFrame(() => {
@@ -227,21 +228,24 @@ function abrirProjetos(categoria) {
     });
 }
 
+
 function voltarCategorias() {
     if (!categorias || !telaProjetos) return;
 
-    telaProjetos.classList.remove('active');
-    categorias.classList.remove('exit');
 
     // Devolve o foco ao botão que abriu os projetos.
     if (ultimoBotaoCategoria) {
         ultimoBotaoCategoria.focus();
     }
 
-    // Agora é seguro esconder a tela para tecnologias assistivas.
+    // Desativa a tela de projetos.
+    telaProjetos.setAttribute('inert', '');
     telaProjetos.setAttribute('aria-hidden', 'true');
 
-    // Espera a animação terminar antes de esconder a tela.
+    telaProjetos.classList.remove('active');
+    categorias.classList.remove('exit');
+
+    // Esconde a tela após a animação.
     window.setTimeout(() => {
         if (!telaProjetos.classList.contains('active')) {
             telaProjetos.style.visibility = 'hidden';
