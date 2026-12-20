@@ -879,3 +879,441 @@ img.icon-tech[src$=".svg"] {
         min-height: 650px;
     }
 }
+
+/* =============================================
+   AJUSTES FINAIS DE RESPONSIVIDADE
+   Sobrescrevem apenas o necessário para evitar
+   overflow e melhorar a experiência em telas menores.
+   ============================================= */
+
+html {
+    width: 100%;
+    overflow-x: clip;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+main {
+    width: min(90%, 1200px);
+}
+
+/* Telas médias e notebooks menores */
+@media (max-width: 1024px) {
+    main {
+        width: min(92%, 1000px);
+    }
+
+    .hero {
+        gap: 28px;
+    }
+
+    .aboutme {
+        gap: 32px;
+    }
+
+    .card-projetos {
+        width: min(100%, 700px);
+        padding: 28px;
+    }
+
+    .category-cards {
+        gap: 20px;
+    }
+
+    .category-card {
+        padding: 26px;
+    }
+}
+
+/* Tablets e celulares */
+@media (max-width: 768px) {
+    :root {
+        --header-height: 62px;
+    }
+
+    header {
+        padding-inline: 14px;
+        gap: 10px;
+    }
+
+    .header-list {
+        gap: 12px;
+        margin: 0;
+    }
+
+    .theme-toggle {
+        margin-right: 0;
+        padding: 6px 10px;
+    }
+
+    main {
+        width: min(92%, 680px);
+    }
+
+    .tecnologias,
+    .hero,
+    .aboutme,
+    .projetos {
+        min-height: auto;
+        padding-bottom: 56px;
+    }
+
+    .hero {
+        min-height: calc(100svh - var(--header-height));
+        justify-content: center;
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: calc(var(--header-height) + 36px);
+        gap: 22px;
+    }
+
+    .hero-texto-esquerda {
+        width: 100%;
+    }
+
+    .hero-texto-esquerda p {
+        margin-inline: auto;
+    }
+
+    .hero-imagem-direita img {
+        width: clamp(150px, 32vw, 230px);
+        height: clamp(150px, 32vw, 230px);
+    }
+
+    .aboutme {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 24px;
+        padding-top: 48px;
+    }
+
+    .aboutme-esquerda img {
+        width: clamp(150px, 30vw, 220px);
+        height: clamp(150px, 30vw, 220px);
+    }
+
+    .aboutme-direita {
+        width: 100%;
+    }
+
+    .aboutme-direita p {
+        margin-inline: auto;
+    }
+
+    .tech-duo {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .card-tech {
+        flex: 1 1  min(100%, 280px);
+        max-width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .cards {
+        gap: 22px;
+    }
+
+    .card-projetos,
+    .projects-view .card-projetos {
+        width: 100%;
+        max-width: 700px;
+        padding: 26px;
+    }
+
+    .projects-stage {
+        min-height: 0;
+    }
+
+    .projects-intro {
+        margin-bottom: 26px;
+    }
+
+    .category-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 16px;
+    }
+
+    .category-card {
+        min-width: 0;
+        min-height: 230px;
+        padding: 22px;
+    }
+
+    .category-name {
+        font-size: clamp(1.2rem, 3vw, 1.5rem);
+    }
+
+    .projects-view-header {
+        margin-bottom: 22px;
+    }
+
+    footer {
+        padding: 48px 18px 32px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    main {
+        width: calc(100% - 32px);
+    }
+
+    header {
+        padding-inline: 12px;
+    }
+
+    .header-list {
+        gap: 9px;
+    }
+
+    .icon-header {
+        width: 30px;
+        height: 30px;
+    }
+
+    .theme-toggle {
+        font-size: 1rem;
+        padding: 5px 9px;
+    }
+
+    p {
+        font-size: 1rem;
+        line-height: 1.65;
+    }
+
+    .hero {
+        padding-top: calc(var(--header-height) + 28px);
+        gap: 18px;
+    }
+
+    .hero-texto-esquerda h1 {
+        font-size: clamp(1.35rem, 6vw, 1.8rem);
+    }
+
+    #h1-nome-destaque {
+        font-size: clamp(2.2rem, 11vw, 3.6rem);
+        overflow-wrap: anywhere;
+    }
+
+    .hero-texto-esquerda h2 {
+        font-size: clamp(1rem, 4.5vw, 1.35rem);
+    }
+
+    .hero-imagem-direita img {
+        width: 155px;
+        height: 155px;
+    }
+
+    .tech-button {
+        max-width: 100%;
+        padding: 11px 22px;
+    }
+
+    .mgtp15 {
+        font-size: clamp(1.45rem, 7vw, 2rem);
+    }
+
+    .tech-duo {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .card-tech {
+        width: 100%;
+        padding: 22px 14px;
+    }
+
+    .card-tech ul {
+        gap: 14px;
+    }
+
+    .icon-tech {
+        width: 48px;
+        height: 48px;
+    }
+
+    .aboutme {
+        padding-top: 38px;
+        gap: 18px;
+    }
+
+    .aboutme-esquerda img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .aboutme-direita h1 {
+        font-size: 1.8rem;
+    }
+
+    .aboutme-direita p,
+    .hero-texto-esquerda p {
+        text-align: center;
+    }
+
+    .category-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .category-card {
+        min-height: 0;
+        padding: 22px;
+        gap: 12px;
+    }
+
+    .category-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+    }
+
+    .category-name {
+        font-size: 1.35rem;
+    }
+
+    .category-description {
+        font-size: 0.95rem;
+    }
+
+    .projects-stage {
+        min-height: 0;
+    }
+
+    .projects-view-header h2 {
+        font-size: 1.55rem;
+    }
+
+    .card-projetos,
+    .projects-view .card-projetos {
+        padding: 22px 16px;
+        gap: 10px;
+    }
+
+    .card-projetos h2 {
+        font-size: 1.25rem;
+        overflow-wrap: anywhere;
+    }
+
+    .card-projetos p {
+        text-align: center;
+        font-size: 0.98rem;
+    }
+
+    .card-projetos ul {
+        gap: 7px;
+        margin-bottom: 10px;
+    }
+
+    .card-projetos span {
+        font-size: 0.82rem;
+        padding: 5px 11px;
+    }
+
+    .projetos-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card-projetos a {
+        max-width: 100%;
+        padding: 11px 18px;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    .imagem-projeto {
+        aspect-ratio: 16 / 10;
+    }
+
+    footer {
+        padding: 42px 16px 28px;
+    }
+
+    .social {
+        gap: 9px;
+    }
+
+    .social a {
+        padding: 8px 15px;
+    }
+}
+
+/* Celulares estreitos */
+@media (max-width: 360px) {
+    main {
+        width: calc(100% - 24px);
+    }
+
+    header {
+        padding-inline: 8px;
+    }
+
+    .header-list {
+        gap: 6px;
+    }
+
+    .icon-header {
+        width: 26px;
+        height: 26px;
+    }
+
+    .theme-toggle {
+        padding: 4px 7px;
+        font-size: 0.9rem;
+    }
+
+    .hero-imagem-direita img {
+        width: 135px;
+        height: 135px;
+    }
+
+    .card-tech,
+    .category-card {
+        padding: 18px 14px;
+    }
+
+    .card-projetos,
+    .projects-view .card-projetos {
+        padding: 18px 12px;
+    }
+
+    .card-projetos a {
+        width: 100%;
+    }
+}
+
+/* Dispositivos sem mouse: não aplicar zoom que possa cortar conteúdo */
+@media (hover: none) {
+    .card-tech:hover,
+    .card-projetos:hover,
+    .category-card:hover {
+        transform: none;
+    }
+
+    .card-projetos:hover .imagem-projeto {
+        transform: none;
+    }
+}

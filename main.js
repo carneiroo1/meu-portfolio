@@ -83,7 +83,7 @@ const projetos = {
             descricao: 'Aplicação web que extrai transcrições de vídeos do YouTube e gera resumos utilizando Inteligência Artificial.',
             tecnologias: ['Python', 'Flask', 'Ollama'],
             links: [
-                { texto: 'Código (GitHub)', url: 'https://github.com/carneiroo1/Projetos-Python/tree/main/Resumo-de-videos' }
+                { texto: 'Código (GitHub)', url: 'https://github.com/carneiroo1/Resumidor-de-videos' }
             ]
         },
         {
