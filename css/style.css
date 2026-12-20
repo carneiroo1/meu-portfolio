@@ -365,6 +365,14 @@ main {
     gap: 30px;
 }
 
+#projetos {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 /* =============================================
    FOOTER
    ============================================= */
@@ -647,3 +655,215 @@ img.icon-tech[src$=".svg"] {
     filter: brightness(0) invert(1);
 }
  
+
+/* =============================================
+   PROJETOS — CATEGORIAS E TRANSIÇÃO
+   ============================================= */
+
+.projects-intro {
+    text-align: center;
+    margin: 0 auto 32px;
+}
+
+.projects-stage {
+    display: grid;
+    min-height: 430px;
+}
+
+/* As duas telas ocupam a mesma área do grid.
+   Assim, podemos animar uma para fora e a outra para dentro. */
+.projects-screen {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.45s;
+}
+
+.categories-screen {
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.categories-screen.exit {
+    opacity: 0;
+    transform: translateX(-55px);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.projects-view {
+    opacity: 0;
+    transform: translateX(55px);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.projects-view.active {
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.category-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    width: min(100%, 900px);
+    margin: 0 auto;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: 260px;
+    padding: 30px;
+    text-align: left;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra-card);
+    font-family: 'Quicksand', sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cor-primaria);
+    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.13);
+}
+
+.category-icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    color: var(--cor-primaria);
+    background: rgba(37, 99, 235, 0.10);
+    font-family: monospace;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.category-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.category-description {
+    color: var(--cor-texto);
+    opacity: 0.78;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.category-action {
+    margin-top: auto;
+    color: var(--cor-primaria);
+    font-weight: 700;
+}
+
+.projects-view-header {
+    margin-bottom: 28px;
+}
+
+.projects-view-header h2 {
+    margin: 22px 0 6px;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.projects-view-header p {
+    margin: 0;
+}
+
+.back-projects {
+    padding: 9px 16px;
+    color: var(--cor-primaria);
+    background: transparent;
+    border: 1px solid var(--cor-borda);
+    border-radius: 50px;
+    font: 700 0.95rem 'Quicksand', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.back-projects:hover {
+    background: rgba(37, 99, 235, 0.08);
+    border-color: var(--cor-primaria);
+}
+
+.projects-view .card-projetos {
+    width: min(100%, 700px);
+}
+
+/* Entrada sutil dos cards depois da troca de categoria */
+.projects-view.active .card-projetos {
+    animation: projectCardEnter 0.45s both;
+}
+
+.projects-view.active .card-projetos:nth-child(2) {
+    animation-delay: 0.06s;
+}
+
+.projects-view.active .card-projetos:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+@keyframes projectCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tema escuro */
+[data-theme="dark"] .category-card {
+    background: #1a1d27;
+    color: var(--cor-texto);
+}
+
+[data-theme="dark"] .category-icon {
+    background: rgba(96, 165, 250, 0.13);
+}
+
+/* Acessibilidade: respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+    .projects-screen,
+    .category-card {
+        transition: none;
+    }
+
+    .projects-view.active .card-projetos {
+        animation: none;
+    }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .category-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .category-card {
+        min-height: 220px;
+        padding: 24px;
+    }
+
+    .projects-stage {
+        min-height: 650px;
+    }
+}

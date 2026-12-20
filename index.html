@@ -27,7 +27,7 @@
     <!-- Cabeçalho -->
     <header>
         <!-- Barra de Navegação -->
-        <nav>
+        <nav class="header-nav">
             <ul class="header-list">
                 <li>
                     <a href="#hero">Home</a>
@@ -173,27 +173,53 @@
 
         <!-- Projetos -->
         <section class="projetos" id="projetos">
-            <div class="categories active" id="categories">
-                <h2>Meus Projetos</h2>
-                <div class="category-card" onclick="abrirProjetos('frontend')">
-                    <h3>Front-End</h3>
-                    <p>Interfaces e Sites</p>
+            <h1 class="mgtp15">Projetos em destaque</h1>
+
+            <!-- Tela inicial: escolha da categoria -->
+            <div class="projects-stage">
+
+                <div class="projects-screen categories-screen" id="categories">
+                    <p class="projects-intro">
+                        Escolha uma área para conhecer meus projetos.
+                    </p>
+
+                    <div class="category-cards">
+                        <button class="category-card" type="button"
+                            onclick="abrirProjetos('frontend')">
+                            <span class="category-icon" aria-hidden="true">&lt;/&gt;</span>
+                            <span class="category-name">Front-end</span>
+                            <span class="category-description">
+                                Interfaces, experiência do usuário e desenvolvimento web.
+                            </span>
+                            <span class="category-action">Visualizar projetos <span aria-hidden="true">→</span></span>
+                        </button>
+
+                        <button class="category-card" type="button"
+                            onclick="abrirProjetos('backend')">
+                            <span class="category-icon" aria-hidden="true">{ }</span>
+                            <span class="category-name">Back-end</span>
+                            <span class="category-description">
+                                Lógica, bancos de dados, APIs e aplicações.
+                            </span>
+                            <span class="category-action">Visualizar projetos <span aria-hidden="true">→</span></span>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="category-card" onclick="abrirProjetos('backend')">
-                    <h3>Back-End</h3>
-                    <p>Sistemas, lógicas e APIs</p>
+                <!-- Tela dos projetos: o conteúdo é preenchido pelo JavaScript -->
+                <div class="projects-screen projects-view" id="projects" aria-live="polite" aria-hidden="true">
+                    <div class="projects-view-header">
+                        <button class="back-projects" type="button" onclick="voltarCategorias()">
+                            <span aria-hidden="true">←</span> Voltar para categorias
+                        </button>
+                        <h2 id="category-title">Projetos</h2>
+                        <p id="category-description"></p>
+                    </div>
+
+                    <div class="cards" id="project-list"></div>
                 </div>
 
-                <div class="projects-view" id="projects">
-                    <button onclick="voltarCategorias()">
-                        ← Voltar
-                    </button>
-
-                    <h2 id="category-title"></h2>
-
-                    <div id="project-list"></div>
-                </div>
+            </div>
         </section>
     </main>
 
@@ -209,7 +235,7 @@
 
             <a href="https://www.linkedin.com/in/artur-c-0b27b63b0/" target="_blank" rel="external">LinkedIn</a>
 
-            <a href="https://www.mailto:contatolovelyysz@gmail.com" target="_blank" rel="external">Email</a>
+            <a href="mailto:contatolovelyysz@gmail.com" target="_blank" rel="external">Email</a>
 
         </div>
 
