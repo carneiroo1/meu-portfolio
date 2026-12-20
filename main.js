@@ -117,14 +117,17 @@ const tituloCategoria = document.getElementById('category-title');
 const descricaoCategoria = document.getElementById('category-description');
 const listaProjetos = document.getElementById('project-list');
 
+
 function criarCardProjeto(projeto) {
     const card = document.createElement('article');
     card.className = 'card-projetos';
 
+    // Título
     const titulo = document.createElement('h2');
     titulo.textContent = projeto.titulo;
     card.appendChild(titulo);
 
+    // Imagem (opcional)
     if (projeto.imagem) {
         const imagem = document.createElement('img');
 
@@ -138,40 +141,47 @@ function criarCardProjeto(projeto) {
         });
 
         card.appendChild(imagem);
-
-        const descricao = document.createElement('p');
-        descricao.textContent = projeto.descricao;
-        card.appendChild(descricao);
-
-        const listaTecnologias = document.createElement('ul');
-
-        projeto.tecnologias.forEach(tecnologia => {
-            const item = document.createElement('li');
-            const tag = document.createElement('span');
-            tag.textContent = tecnologia;
-            item.appendChild(tag);
-            listaTecnologias.appendChild(item);
-        });
-
-        card.appendChild(listaTecnologias);
-
-        const botoes = document.createElement('div');
-        botoes.className = 'projetos-buttons';
-
-        projeto.links.forEach(link => {
-            const ancora = document.createElement('a');
-            ancora.href = link.url;
-            ancora.textContent = link.texto;
-            ancora.target = '_blank';
-            ancora.rel = 'noopener noreferrer';
-            botoes.appendChild(ancora);
-        });
-
-        card.appendChild(botoes);
-        return card;
-
     }
+
+    // Descrição
+    const descricao = document.createElement('p');
+    descricao.textContent = projeto.descricao;
+    card.appendChild(descricao);
+
+    // Tecnologias
+    const listaTecnologias = document.createElement('ul');
+
+    projeto.tecnologias.forEach(tecnologia => {
+        const item = document.createElement('li');
+        const tag = document.createElement('span');
+
+        tag.textContent = tecnologia;
+        item.appendChild(tag);
+        listaTecnologias.appendChild(item);
+    });
+
+    card.appendChild(listaTecnologias);
+
+    // Botões
+    const botoes = document.createElement('div');
+    botoes.className = 'projetos-buttons';
+
+    projeto.links.forEach(link => {
+        const ancora = document.createElement('a');
+
+        ancora.href = link.url;
+        ancora.textContent = link.texto;
+        ancora.target = '_blank';
+        ancora.rel = 'noopener noreferrer';
+
+        botoes.appendChild(ancora);
+    });
+
+    card.appendChild(botoes);
+
+    return card;
 }
+
 
 function abrirProjetos(categoria) {
     if (!categorias || !telaProjetos || !projetos[categoria]) return;
@@ -189,9 +199,21 @@ function abrirProjetos(categoria) {
     // Limpa a lista anterior e cria os cards da categoria escolhida.
     listaProjetos.replaceChildren();
 
-    projetos[categoria].forEach(projeto => {
-        listaProjetos.appendChild(criarCardProjeto(projeto));
-    });
+    projetos[categoria].forEach((projeto, index) => {
+    console.log('Projeto:', projeto.titulo);
+
+    const card = criarCardProjeto(projeto);
+
+    console.log('Elemento criado:', card);
+    console.log('É um elemento HTML?', card instanceof Node);
+
+    if (!(card instanceof Node)) {
+        console.error('Erro ao criar o card:', projeto);
+        return;
+    }
+
+    listaProjetos.appendChild(card);
+});
 
     // Prepara a tela de projetos antes de iniciar a transição.
     telaProjetos.style.visibility = 'visible';
